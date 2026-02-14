@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SETU Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    #chatbot-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    #chatbox {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 300px;
+      height: 400px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      display: none;
+      flex-direction: column;
+      background: white;
+    }
+
+    #chat-header {
+      background: #2563eb;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      border-radius: 10px 10px 0 0;
+    }
+
+   #messages {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+
+    .user {
+  background: #2563eb;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin: 6px 0;
+  align-self: flex-end;
+  max-width: 80%;
+}
+
+.bot {
+  background: #f1f5f9;
+  color: black;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin: 6px 0;
+  align-self: flex-start;
+  max-width: 80%;
+}
+
+
+    #input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    #input-area input {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      outline: none;
+    }
+
+    #input-area button {
+      padding: 8px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<button id="chatbot-btn" onclick="toggleChat()">💬</button>
+
+
+<div id="chatbox">
+  <div id="chat-header">SETU Assistant</div>
+    <select id="userType" style="margin:5px;">
+    <option value="Student">🎓 Student</option>
+    <option value="Alumni">🧑‍💼 Alumni</option>
+  </select>
+  <div id="messages"></div>
+  <div id="input-area">
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+    window.onload = () => {
+  addMessage(
+    "👋 Hi! I’m SETU Assistant. Ask me about students, alumni, events, or mentorship.",
+    "bot"
+  );
+};
+
+  function toggleChat() {
+    const chatbox = document.getElementById("chatbox");
+    chatbox.style.display = chatbox.style.display === "none" ? "flex" : "none";
+  }
+
+  function addMessage(text, className) {
+    const messages = document.getElementById("messages");
+    const msg = document.createElement("div");
+    msg.className = className;
+    msg.innerText = text;
+    messages.appendChild(msg);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    const userType = document.getElementById("userType").value;
+
+    const response = await fetch("http://localhost:3000/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: text,
+        userType: userType
+      })
+    });
+
+    const data = await response.json();
+    addMessage(data.reply, "bot");
+  }
+</script>
+
+</body>
+</html>

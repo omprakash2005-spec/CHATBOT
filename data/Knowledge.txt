@@ -1,0 +1,16 @@
+[setu]
+SETU is a student-alumni connecting platform.
+
+[student]
+Students can register using their college email.
+Students can connect with alumni for mentorship and career guidance.
+
+[alumni]
+Alumni can register on SETU.
+Alumni can provide mentorship and career guidance.
+
+[event]
+SETU organizes career events, webinars, and alumni talks.
+
+[support]
+For support, users can contact the SETU admin team.
